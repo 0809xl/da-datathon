@@ -1,9 +1,0 @@
-factor,pearson_correlation_coefficient
-Distance from Central Business District (kilometres),0.795
-Public transport commute to Central Business District (minutes),0.796
-Starting monthly rent in base year (Singapore dollars),-0.766
-Median flat age (years),-0.186
-"Mature estate (1 means mature, 0 means non-mature)",-0.637
-Mass Rapid Transit and Light Rail Transit stations,-0.143
-Bus stops per square kilometre,0.097
-Total residential dwelling units in town,0.337

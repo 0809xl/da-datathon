@@ -1,24 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#1F354D"
-backgroundColor = "#F5F2EB"
-secondaryBackgroundColor = "#FCFBF8"
-textColor = "#1F201D"
+primaryColor = "#367FC9"
+backgroundColor = "#F2F0EF"
+secondaryBackgroundColor = "#FAF9F8"
+textColor = "#202020"
 font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap, sans-serif"
 headingFont = "Newsreader:https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap, Georgia, serif"
-
-# Optional custom display font hook:
-# If you later want to use a licensed BostonAngel.ttf file, place it in static/
-# and enable the block below, then list "Boston Angel" first in headingFont.
-#
-# [server]
-# enableStaticServing = true
-#
-# [[theme.fontFaces]]
-# family = "Boston Angel"
-# url = "app/static/BostonAngel.ttf"
-# weight = 400
-# style = "normal"
 
 [client]
 toolbarMode = "minimal"

@@ -1,12 +1,4 @@
-"""Clean the raw data in raw/ and save tidy CSV tables into data/tables/.
-
-Covers 2020 to 2026 across HDB quarterly median rents, HDB resale prices,
-MOM income by age (2020-2025), and HDB rental approvals (Jan 2021-Nov 2026,
-the earliest month published in HDB's transaction dataset).
-
-Run from the python/ folder:
-    python clean_data.py
-"""
+# Clean raw CSV files and save tidy tables into data/tables/
 import os
 import numpy as np
 import pandas as pd
@@ -15,7 +7,7 @@ RAW = "raw/"
 OUT = "data/tables/"
 os.makedirs(OUT, exist_ok=True)
 
-MATURE_TOWNS = [
+MATURE = [
     "ANG MO KIO", "BEDOK", "BISHAN", "BUKIT MERAH", "BUKIT TIMAH",
     "CENTRAL", "CLEMENTI", "GEYLANG", "KALLANG/WHAMPOA", "MARINE PARADE",
     "PASIR RIS", "QUEENSTOWN", "SERANGOON", "TAMPINES", "TOA PAYOH",
@@ -27,7 +19,8 @@ SPECIAL_NAMES = {
     "CENTRAL AREA": "Central Area",
 }
 
-CONTRACT_CODE_TO_TOWN = {
+# Match 2-3 letter town codes in the property file to full names
+TOWN_CODES = {
     "AMK": "ANG MO KIO", "BB": "BUKIT BATOK", "BD": "BEDOK", "BH": "BISHAN",
     "BM": "BUKIT MERAH", "BP": "BUKIT PANJANG", "BT": "BUKIT TIMAH",
     "CCK": "CHOA CHU KANG", "CL": "CLEMENTI", "CT": "CENTRAL", "GL": "GEYLANG",
@@ -38,27 +31,26 @@ CONTRACT_CODE_TO_TOWN = {
     "WL": "WOODLANDS", "YS": "YISHUN",
 }
 
-AGE_BAND_LABELS = {
-    "15-19": "15 to 19",
-    "20-24": "20 to 24",
-    "25-29": "25 to 29",
-    "30-34": "30 to 34",
-    "35-39": "35 to 39",
-    "40-44": "40 to 44",
-    "45-49": "45 to 49",
-    "50-54": "50 to 54",
-    "55-59": "55 to 59",
+AGE_LABELS = {
+    "15-19": "15 to 19", "20-24": "20 to 24", "25-29": "25 to 29",
+    "30-34": "30 to 34", "35-39": "35 to 39", "40-44": "40 to 44",
+    "45-49": "45 to 49", "50-54": "50 to 54", "55-59": "55 to 59",
     "60_and_over": "60 and over",
 }
 
+FLAT_MAP = {
+    "2 ROOM": "2-RM", "3 ROOM": "3-RM", "4 ROOM": "4-RM",
+    "5 ROOM": "5-RM", "EXECUTIVE": "EXEC",
+}
 
-def tidy_text(text):
-    # Remove extra spaces, e.g. "QUEENSTOWN " -> "QUEENSTOWN"
+
+def clean_text(text):
+    # Remove extra spaces (fixes "QUEENSTOWN " with trailing space)
     return " ".join(str(text).split())
 
 
 def nice_name(town):
-    t = tidy_text(town)
+    t = clean_text(town)
     if t in SPECIAL_NAMES:
         return SPECIAL_NAMES[t]
     if t == "" or t == "nan":
@@ -79,248 +71,185 @@ def keep_last(col):
     return col.iloc[-1]
 
 
-def save_csv(df, filename):
-    df.to_csv(OUT + filename, index=False)
-    print(f"  saved {OUT + filename} ({len(df)} rows)")
+def count_yes(col):
+    return int((col == "Y").sum())
 
 
-# ---------------------------------------------------------------- 1. HDB rental approvals (Jan 2021 - Nov 2026)
-if os.path.exists(RAW + "rent_approvals_2021_2026.csv"):
-    rent_all = pd.read_csv(RAW + "rent_approvals_2021_2026.csv")
-else:
-    rent_all = pd.read_csv(RAW + "rent_approvals_2026.csv")
+# 1. Rental approvals (January 2021 to November 2026)
+rent = pd.read_csv(RAW + "rent_approvals_2021_2026.csv")
+rent["town"] = rent["town"].apply(clean_text).apply(nice_name)
+rent["flat_type"] = rent["flat_type"].apply(clean_text)
+rent["year"] = rent["rent_approval_date"].str.slice(0, 4).astype(int)
 
-rent_all["town"] = rent_all["town"].apply(tidy_text)
-rent_all["flat_type"] = rent_all["flat_type"].apply(tidy_text)
-rent_all["year"] = rent_all["rent_approval_date"].str.slice(0, 4).astype(int)
-rent_all["town_nice"] = rent_all["town"].apply(nice_name)
+rent_yr = rent.groupby(["year", "town", "flat_type"])["monthly_rent"].agg(["median", "count"]).reset_index()
+rent_yr.columns = ["year", "town", "flat_type", "median_rent", "approvals"]
+rent_yr["median_rent"] = np.round(rent_yr["median_rent"]).astype(int)
+rent_yr.to_csv(OUT + "rent_approvals_yearly.csv", index=False)
 
-# Yearly transaction-level summary (2021 - 2026)
-rent_yr_g = rent_all.groupby(["year", "town_nice", "flat_type"])["monthly_rent"]
-rent_approvals_yearly = rent_yr_g.agg(["median", "count"]).reset_index()
-rent_approvals_yearly.columns = ["year", "town", "flat_type", "median_rent", "approvals"]
-rent_approvals_yearly["median_rent"] = np.round(rent_approvals_yearly["median_rent"]).astype(int)
-print(f"Total rental approvals loaded (2021-2026): {len(rent_all):,}")
-save_csv(rent_approvals_yearly, "rent_approvals_yearly.csv")
+# Current 2026 snapshot for best-value rankings
+rent_26 = rent.query('rent_approval_date >= "2026-01" and rent_approval_date <= "2026-11"')
+rent_26 = rent_26.groupby(["town", "flat_type"])["monthly_rent"].agg(["median", get_p25, get_p75, "count"]).reset_index()
+rent_26.columns = ["town", "flat_type", "median_rent", "p25", "p75", "rentals"]
+for col in ["median_rent", "p25", "p75"]:
+    rent_26[col] = np.round(rent_26[col]).astype(int)
+rent_26.to_csv(OUT + "rent_2026.csv", index=False)
 
-# 2026 snapshot (Jan - Nov 2026) used for current rents in the best-value model
-rent_26_raw = rent_all.query('rent_approval_date >= "2026-01" and rent_approval_date <= "2026-11"').copy()
-rent_2026 = rent_26_raw.groupby(["town_nice", "flat_type"])["monthly_rent"].agg(
-    ["median", get_p25, get_p75, "count"]
-).reset_index()
-rent_2026.columns = ["town", "flat_type", "median_rent", "p25", "p75", "rentals"]
-rent_2026["median_rent"] = np.round(rent_2026["median_rent"]).astype(int)
-rent_2026["p25"] = np.round(rent_2026["p25"]).astype(int)
-rent_2026["p75"] = np.round(rent_2026["p75"]).astype(int)
-print(f"2026 rentals used: {len(rent_26_raw):,} (Jan 2026 to Nov 2026)")
-save_csv(rent_2026, "rent_2026.csv")
+# 2. Quarterly median rent (drop missing cells and keep last of duplicate quarters)
+q = pd.read_csv(RAW + "median_rent_quarterly.csv")
+for col in ["town", "flat_type", "quarter", "median_rent"]:
+    q[col] = q[col].apply(clean_text)
 
-
-# ---------------------------------------------------------------- 2. Quarterly median rent (full + 2020-2026)
-quarterly = pd.read_csv(RAW + "median_rent_quarterly.csv")
-quarterly["town"] = quarterly["town"].apply(tidy_text)          # fixes "QUEENSTOWN " from 2016-Q4 on
-quarterly["flat_type"] = quarterly["flat_type"].apply(tidy_text)
-quarterly["quarter"] = quarterly["quarter"].apply(tidy_text)
-quarterly["median_rent"] = quarterly["median_rent"].apply(tidy_text)
-
-# "na" and "-" mean HDB had too few rentals that quarter
 keep_types = ["2-RM", "3-RM", "4-RM", "5-RM", "EXEC"]
-quarterly = quarterly.query('median_rent != "na" and median_rent != "-" and flat_type in @keep_types').copy()
-quarterly["median_rent"] = quarterly["median_rent"].astype(float)
+q = q.query('median_rent != "na" and median_rent != "-" and flat_type in @keep_types').copy()
+q["median_rent"] = q["median_rent"].astype(float)
+q = q.groupby(["quarter", "town", "flat_type"])["median_rent"].agg(keep_last).reset_index()
+q["town"] = q["town"].apply(nice_name)
+q["year"] = q["quarter"].str.slice(0, 4).astype(int)
+q = q.sort_values(["quarter", "town", "flat_type"]).reset_index(drop=True)
+q.to_csv(OUT + "quarterly_rent.csv", index=False)
 
-# Four quarters (2008-Q2, 2009-Q3, 2009-Q4, 2020-Q1) appear twice; keep the last copy
-quarterly = quarterly.groupby(["quarter", "town", "flat_type"])["median_rent"].agg(keep_last).reset_index()
-quarterly["town"] = quarterly["town"].apply(nice_name)
-quarterly["year"] = quarterly["quarter"].str.slice(0, 4).astype(int)
-quarterly = quarterly.sort_values(["quarter", "town", "flat_type"]).reset_index(drop=True)
-save_csv(quarterly, "quarterly_rent.csv")
+q20 = q.query("year >= 2020 and year <= 2026")
+q20.to_csv(OUT + "quarterly_rent_2020_2026.csv", index=False)
 
-quarterly_2020 = quarterly.query("year >= 2020 and year <= 2026").copy()
-save_csv(quarterly_2020, "quarterly_rent_2020_2026.csv")
-
-# Yearly median rent from 2020 to 2026 (averages HDB's quarterly medians each year)
-yr_rent = quarterly_2020.groupby(["year", "town", "flat_type"])["median_rent"].agg(["mean", "count"]).reset_index()
+yr_rent = q20.groupby(["year", "town", "flat_type"])["median_rent"].agg(["mean", "count"]).reset_index()
 yr_rent.columns = ["year", "town", "flat_type", "avg_median_rent", "quarters_reported"]
 yr_rent["avg_median_rent"] = np.round(yr_rent["avg_median_rent"]).astype(int)
-save_csv(yr_rent, "rent_yearly_2020_2026.csv")
+yr_rent.to_csv(OUT + "rent_yearly_2020_2026.csv", index=False)
 
+# 3. Resale flat prices and flat age (2017 to 2026)
+resale = pd.read_csv(RAW + "resale_2017_2026.csv")
+resale["town"] = resale["town"].apply(clean_text).apply(nice_name)
+resale["flat_type"] = resale["flat_type"].apply(lambda x: FLAT_MAP[clean_text(x)] if clean_text(x) in FLAT_MAP else "")
+resale = resale[resale["flat_type"] != ""].copy()
+resale["year"] = resale["month"].str.slice(0, 4).astype(int)
+month_num = resale["month"].str.slice(5, 7).astype(int)
+resale["quarter"] = resale["year"].astype(str) + "-Q" + (((month_num - 1) // 3) + 1).astype(str)
 
-# ---------------------------------------------------------------- 3. HDB resale prices & flat age (2020-2026)
-flat_map = {
-    "2 ROOM": "2-RM",
-    "3 ROOM": "3-RM",
-    "4 ROOM": "4-RM",
-    "5 ROOM": "5-RM",
-    "EXECUTIVE": "EXEC",
-}
+# Keep quarters with at least 3 sales so medians stay steady
+rq = resale.groupby(["quarter", "town", "flat_type"])["resale_price"].agg(["median", "count"]).reset_index()
+rq.columns = ["quarter", "town", "flat_type", "median_price", "sales"]
+rq["median_price"] = np.round(rq["median_price"]).astype(float)
+rq["year"] = rq["quarter"].str.slice(0, 4).astype(int)
+rq = rq[rq["sales"] >= 3].sort_values(["quarter", "town", "flat_type"]).reset_index(drop=True)
+rq.to_csv(OUT + "resale_quarterly.csv", index=False)
+rq.query("year >= 2020 and year <= 2026").to_csv(OUT + "resale_quarterly_2020_2026.csv", index=False)
 
-if os.path.exists(RAW + "resale_2017_2026.csv"):
-    resale_all = pd.read_csv(RAW + "resale_2017_2026.csv")
-else:
-    resale_all = pd.read_csv(RAW + "resale_recent.csv")
-
-resale_all["town"] = resale_all["town"].apply(tidy_text)
-resale_all["flat_type"] = resale_all["flat_type"].apply(tidy_text).map(flat_map)
-resale_all = resale_all[resale_all["flat_type"].notnull()].copy()
-resale_all["year"] = resale_all["month"].str.slice(0, 4).astype(int)
-resale_all["month_num"] = resale_all["month"].str.slice(5, 7).astype(int)
-resale_all["quarter"] = (
-    resale_all["year"].astype(str) + "-Q" + (((resale_all["month_num"] - 1) // 3) + 1).astype(str)
-)
-resale_all["town_nice"] = resale_all["town"].apply(nice_name)
-
-# Quarterly median resale prices (2017 - 2026) so resale growth matches quarterly rental growth
-rq_g = resale_all.groupby(["quarter", "town_nice", "flat_type"])["resale_price"]
-resale_quarterly = rq_g.agg(["median", "count"]).reset_index()
-resale_quarterly.columns = ["quarter", "town", "flat_type", "median_price", "sales"]
-resale_quarterly["median_price"] = np.round(resale_quarterly["median_price"]).astype(float)
-resale_quarterly["year"] = resale_quarterly["quarter"].str.slice(0, 4).astype(int)
-# Keep only quarters with at least 3 resale transactions for a stable median
-resale_quarterly = resale_quarterly[resale_quarterly["sales"] >= 3].sort_values(["quarter", "town", "flat_type"]).reset_index(drop=True)
-save_csv(resale_quarterly, "resale_quarterly.csv")
-
-resale_q_2020 = resale_quarterly.query("year >= 2020 and year <= 2026").copy()
-save_csv(resale_q_2020, "resale_quarterly_2020_2026.csv")
-
-resale_2020 = resale_all.query("year >= 2020 and year <= 2026").copy()
-r_yr_g = resale_2020.groupby(["year", "town_nice", "flat_type"])
-resale_yearly = pd.DataFrame({
-    "median_price": np.round(r_yr_g["resale_price"].agg("median")).astype(int),
-    "median_sqm": np.round(r_yr_g["floor_area_sqm"].agg("median"), 1),
-    "median_lease": np.round(r_yr_g["lease_commence_date"].agg("median")).astype(int),
-    "sales": r_yr_g["resale_price"].agg("count"),
+r20 = resale.query("year >= 2020 and year <= 2026")
+ry = r20.groupby(["year", "town", "flat_type"]).agg({
+    "resale_price": ["median", "count"],
+    "floor_area_sqm": "median",
+    "lease_commence_date": "median",
 }).reset_index()
-resale_yearly.columns = ["year", "town", "flat_type", "median_price", "median_sqm", "median_lease", "sales"]
-resale_yearly["flat_age"] = resale_yearly["year"] - resale_yearly["median_lease"]
-print(f"Resale transactions (2020-2026): {len(resale_2020):,}")
-save_csv(resale_yearly, "resale_2020_2026.csv")
+ry.columns = ["year", "town", "flat_type", "median_price", "sales", "median_sqm", "median_lease"]
+ry["median_price"] = np.round(ry["median_price"]).astype(int)
+ry["median_sqm"] = np.round(ry["median_sqm"], 1)
+ry["median_lease"] = np.round(ry["median_lease"]).astype(int)
+ry["flat_age"] = ry["year"] - ry["median_lease"]
+ry.to_csv(OUT + "resale_2020_2026.csv", index=False)
 
-# Recent resale snapshot (Oct 2025 - Dec 2026) for 2026 flat age in driver analysis
-resale_rec = resale_all.query('month >= "2025-10"').copy()
-rg = resale_rec.groupby(["town_nice", "flat_type"])
-resale_age = pd.DataFrame({
-    "median_price": np.round(rg["resale_price"].agg("median")).astype(int),
-    "flat_age": np.round(2026 - rg["lease_commence_date"].agg("median"), 1),
-    "median_sqm": np.round(rg["floor_area_sqm"].agg("median"), 1),
-    "sales": rg["resale_price"].agg("count"),
+# Recent sales to estimate 2026 flat age
+rec = resale.query('month >= "2025-10"')
+ra = rec.groupby(["town", "flat_type"]).agg({
+    "resale_price": ["median", "count"],
+    "lease_commence_date": "median",
+    "floor_area_sqm": "median",
 }).reset_index()
-resale_age.columns = ["town", "flat_type", "median_price", "flat_age", "median_sqm", "sales"]
-save_csv(resale_age, "resale_age.csv")
+ra.columns = ["town", "flat_type", "median_price", "sales", "median_lease", "median_sqm"]
+ra["median_price"] = np.round(ra["median_price"]).astype(int)
+ra["flat_age"] = np.round(2026 - ra["median_lease"], 1)
+ra["median_sqm"] = np.round(ra["median_sqm"], 1)
+ra[["town", "flat_type", "median_price", "flat_age", "median_sqm", "sales"]].to_csv(OUT + "resale_age.csv", index=False)
 
-
-# ---------------------------------------------------------------- 4. Workplaces and commutes (OneMap)
+# 4. Workplaces and OneMap commutes
 hubs = pd.read_csv(RAW + "onemap_hubs.csv")
-workplaces = pd.DataFrame({
-    "workplace": hubs["hub"],
-    "label": hubs["label"],
-    "park_per_day": hubs["park_per_day"],
-    "lat": hubs["lat"],
-    "lon": hubs["lon"],
-})
-save_csv(workplaces, "workplaces.csv")
+wp = hubs[["hub", "label", "park_per_day", "lat", "lon"]].copy()
+wp.columns = ["workplace", "label", "park_per_day", "lat", "lon"]
+wp.to_csv(OUT + "workplaces.csv", index=False)
 
 pt = pd.read_csv(RAW + "onemap_routes_pt.csv")
-pt["town"] = pt["town"].apply(tidy_text)
-pt_g = pt.groupby(["town", "hub"])
-pt_town = pd.DataFrame({
-    "median_min": np.round(pt_g["min"].agg("median"), 1),
-    "fastest_min": np.round(pt_g["min"].agg("min"), 1),
-    "slowest_min": np.round(pt_g["min"].agg("max"), 1),
-    "fare": np.round(pt_g["fare"].agg("median"), 2),
-    "transfers": pt_g["transfers"].agg("median"),
-    "walk_min": np.round(pt_g["walk_min"].agg("median"), 1),
+pt["town"] = pt["town"].apply(nice_name)
+pt_t = pt.groupby(["town", "hub"]).agg({
+    "min": ["median", "min", "max"],
+    "fare": "median",
+    "transfers": "median",
+    "walk_min": "median",
 }).reset_index()
-pt_town.columns = ["town", "workplace", "median_min", "fastest_min", "slowest_min", "fare", "transfers", "walk_min"]
-pt_town["town"] = pt_town["town"].apply(nice_name)
-save_csv(pt_town, "commute_pt.csv")
+pt_t.columns = ["town", "workplace", "median_min", "fastest_min", "slowest_min", "fare", "transfers", "walk_min"]
+for col in ["median_min", "fastest_min", "slowest_min", "walk_min"]:
+    pt_t[col] = np.round(pt_t[col], 1)
+pt_t["fare"] = np.round(pt_t["fare"], 2)
+pt_t.to_csv(OUT + "commute_pt.csv", index=False)
 
 car = pd.read_csv(RAW + "onemap_routes_drive.csv")
-car["town"] = car["town"].apply(tidy_text)
-car_g = car.groupby(["town", "hub"])
-car_town = pd.DataFrame({
-    "drive_min": np.round(car_g["drive_min"].agg("median"), 1),
-    "drive_km": np.round(car_g["drive_km"].agg("median"), 2),
-}).reset_index()
-car_town.columns = ["town", "workplace", "drive_min", "drive_km"]
-car_town["town"] = car_town["town"].apply(nice_name)
-save_csv(car_town, "commute_car.csv")
+car["town"] = car["town"].apply(nice_name)
+car_t = car.groupby(["town", "hub"]).agg({"drive_min": "median", "drive_km": "median"}).reset_index()
+car_t.columns = ["town", "workplace", "drive_min", "drive_km"]
+car_t["drive_min"] = np.round(car_t["drive_min"], 1)
+car_t["drive_km"] = np.round(car_t["drive_km"], 2)
+car_t.to_csv(OUT + "commute_car.csv", index=False)
 
-
-# ---------------------------------------------------------------- 5. Town facts, distance to CBD, and map outline
+# 5. Town facts, distance to city centre, and housing stock
 towns = pd.read_csv(RAW + "town_facts.csv")
-towns["town"] = towns["town"].apply(tidy_text)
-towns["mature"] = towns["town"].apply(lambda t: 1 if t in MATURE_TOWNS else 0)
+towns["town"] = towns["town"].apply(clean_text)
+towns["mature"] = towns["town"].apply(lambda t: 1 if t in MATURE else 0)
 towns["bus_stops_per_km2"] = np.round(towns["bus_stops"] / towns["area_km2"], 1)
 
 blocks = pd.read_csv(RAW + "onemap_blocks.csv")
-blocks["town"] = blocks["town"].apply(tidy_text)
-avg_lat = blocks.groupby("town")["lat"].agg("mean")
-avg_lon = blocks.groupby("town")["lon"].agg("mean")
-towns["lat"] = towns["town"].map(avg_lat)
-towns["lon"] = towns["town"].map(avg_lon)
+blocks["town"] = blocks["town"].apply(clean_text)
+towns["lat"] = towns["town"].map(blocks.groupby("town")["lat"].agg("mean"))
+towns["lon"] = towns["town"].map(blocks.groupby("town")["lon"].agg("mean"))
 
-# Tengah has no sampled blocks yet, so use its planning-area centre
+# Tengah has no sampled blocks yet, so use its centre point
 towns.loc[towns["town"] == "TENGAH", "lat"] = 1.36384
 towns.loc[towns["town"] == "TENGAH", "lon"] = 103.72871
 
-cbd = workplaces.query('workplace == "Raffles Place"').iloc[0]
+cbd = wp.query('workplace == "Raffles Place"').iloc[0]
 dx = (towns["lon"] - cbd["lon"]) * 111.3
 dy = (towns["lat"] - cbd["lat"]) * 110.6
 towns["km_to_cbd"] = np.round(np.sqrt(dx ** 2 + dy ** 2), 1)
 
-# Add Housing and Development Board property stock and amenities (dwelling units, commercial, hawker blocks)
-if os.path.exists(RAW + "hdb_property_info.csv"):
-    prop = pd.read_csv(RAW + "hdb_property_info.csv")
-    prop["town_code"] = prop["bldg_contract_town"].apply(tidy_text)
-    prop["town_full"] = prop["town_code"].map(CONTRACT_CODE_TO_TOWN)
-    prop = prop[prop["town_full"].notnull()].copy()
-    prop_res = prop[prop["residential"] == "Y"].copy()
-    units_sum = prop_res.groupby("town_full")["total_dwelling_units"].agg("sum")
-    comm_sum = prop.groupby("town_full")["commercial"].agg(lambda s: int((s == "Y").sum()))
-    hawker_sum = prop.groupby("town_full")["market_hawker"].agg(lambda s: int((s == "Y").sum()))
-    towns["total_dwelling_units"] = towns["town"].map(units_sum).fillna(0).astype(int)
-    towns["commercial_blocks"] = towns["town"].map(comm_sum).fillna(0).astype(int)
-    towns["hawker_blocks"] = towns["town"].map(hawker_sum).fillna(0).astype(int)
-    print(f"Property info blocks mapped: {len(prop):,} total ({len(prop_res):,} residential)")
-else:
-    towns["total_dwelling_units"] = 0
-    towns["commercial_blocks"] = 0
-    towns["hawker_blocks"] = 0
+# Count homes from residential blocks; count commercial and hawker across all blocks
+prop = pd.read_csv(RAW + "hdb_property_info.csv")
+prop["town_full"] = prop["bldg_contract_town"].apply(lambda c: TOWN_CODES[clean_text(c)] if clean_text(c) in TOWN_CODES else "")
+prop = prop[prop["town_full"] != ""].copy()
+prop_res = prop[prop["residential"] == "Y"]
+
+towns["total_dwelling_units"] = towns["town"].map(prop_res.groupby("town_full")["total_dwelling_units"].agg("sum"))
+towns["commercial_blocks"] = towns["town"].map(prop.groupby("town_full")["commercial"].agg(count_yes))
+towns["hawker_blocks"] = towns["town"].map(prop.groupby("town_full")["market_hawker"].agg(count_yes))
+for col in ["total_dwelling_units", "commercial_blocks", "hawker_blocks"]:
+    towns.loc[towns[col].notnull() == False, col] = 0
+    towns[col] = towns[col].astype(int)
 
 towns["town"] = towns["town"].apply(nice_name)
-towns = towns[[
-    "town", "mature", "lat", "lon", "km_to_cbd",
-    "mrt_lrt_stations", "bus_stops_per_km2",
-    "total_dwelling_units", "commercial_blocks", "hawker_blocks",
-]]
-save_csv(towns, "towns.csv")
+towns[[
+    "town", "mature", "lat", "lon", "km_to_cbd", "mrt_lrt_stations",
+    "bus_stops_per_km2", "total_dwelling_units", "commercial_blocks", "hawker_blocks",
+]].to_csv(OUT + "towns.csv", index=False)
 
 outline = pd.read_csv(RAW + "sg_outline.csv")
 outline["town"] = outline["town"].apply(nice_name)
-save_csv(outline, "sg_outline.csv")
+outline.to_csv(OUT + "sg_outline.csv", index=False)
 
+# 6. Ministry of Manpower median income by age (2020 to 2025)
+inc = pd.read_csv(RAW + "income_by_age.csv")
+inc["year"] = inc["year"].astype(int)
+inc = inc.query("year >= 2020 and year <= 2026")
 
-# ---------------------------------------------------------------- 6. MOM income by age (2020 - 2025)
-income = pd.read_csv(RAW + "income_by_age.csv")
-income["year"] = income["year"].astype(int)
-inc_20_25 = income.query("year >= 2020 and year <= 2026").copy()
+rows = []
+for (yr, band), part in inc.groupby(["year", "age"]):
+    male = part.query('sex == "male"')
+    female = part.query('sex == "female"')
+    if len(male) > 0 and len(female) > 0:
+        m = int(male.iloc[0]["median_income_excl_emp_cpf"])
+        f = int(female.iloc[0]["median_income_excl_emp_cpf"])
+        avg = int(np.floor((m + f) / 2 / 10 + 0.5) * 10)
+        label = AGE_LABELS[band] if band in AGE_LABELS else str(band)
+        rows.append({"year": yr, "age_group": label, "male": m, "female": f, "average": avg})
 
-inc_rows = []
-for (yr, age_grp), part in inc_20_25.groupby(["year", "age"]):
-    m_rows = part.query('sex == "male"')
-    f_rows = part.query('sex == "female"')
-    if len(m_rows) > 0 and len(f_rows) > 0:
-        m_val = int(m_rows.iloc[0]["median_income_excl_emp_cpf"])
-        f_val = int(f_rows.iloc[0]["median_income_excl_emp_cpf"])
-        avg_val = int(np.floor((m_val + f_val) / 2 / 10 + 0.5) * 10)
-        clean_age = AGE_BAND_LABELS[age_grp] if age_grp in AGE_BAND_LABELS else str(age_grp)
-        inc_rows.append({"year": yr, "age_group": clean_age, "male": m_val, "female": f_val, "average": avg_val})
+inc_all = pd.DataFrame(rows).sort_values(["year", "age_group"]).reset_index(drop=True)
+inc_all.to_csv(OUT + "income_2020_2025.csv", index=False)
+latest_yr = int(inc_all["year"].max())
+inc_all[inc_all["year"] == latest_yr][["age_group", "male", "female", "average"]].to_csv(OUT + "income_2025.csv", index=False)
 
-income_all = pd.DataFrame(inc_rows).sort_values(["year", "age_group"]).reset_index(drop=True)
-save_csv(income_all, "income_2020_2025.csv")
-
-latest_year = int(income_all["year"].max())
-income_latest = income_all[income_all["year"] == latest_year][["age_group", "male", "female", "average"]].copy()
-save_csv(income_latest, "income_2025.csv")
-print("MOM income years:", int(income_all["year"].min()), "to", latest_year)
-print("Done.")
+print("Done cleaning all tables.")
