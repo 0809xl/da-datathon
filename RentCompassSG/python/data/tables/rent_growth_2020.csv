@@ -1,0 +1,77 @@
+rank,town,flat_type,base_average,latest_average,growth_percent
+1,Woodlands,5-RM,1862,3325,78.5
+2,Jurong West,4-RM,2000,3500,75.0
+3,Woodlands,EXEC,2090,3638,74.0
+4,Woodlands,3-RM,1482,2550,72.0
+5,Woodlands,4-RM,1790,3075,71.8
+6,Choa Chu Kang,5-RM,1895,3250,71.5
+7,Sembawang,4-RM,1825,3120,71.0
+8,Yishun,5-RM,2008,3420,70.4
+9,Bukit Panjang,4-RM,1762,3000,70.2
+10,Pasir Ris,EXEC,2262,3850,70.2
+11,Jurong West,5-RM,2175,3700,70.1
+12,Bukit Panjang,5-RM,1925,3270,69.9
+13,Central Area,4-RM,2600,4412,69.7
+14,Bukit Panjang,3-RM,1532,2600,69.7
+15,Sengkang,EXEC,2075,3520,69.6
+16,Jurong West,EXEC,2325,3932,69.1
+17,Pasir Ris,4-RM,1975,3338,69.0
+18,Sembawang,5-RM,1938,3270,68.8
+19,Yishun,4-RM,1838,3100,68.7
+20,Choa Chu Kang,4-RM,1825,3075,68.5
+21,Jurong East,4-RM,2050,3450,68.3
+22,Tampines,4-RM,2050,3450,68.3
+23,Punggol,4-RM,1925,3238,68.2
+24,Bukit Batok,4-RM,1962,3300,68.2
+25,Punggol,5-RM,1950,3275,67.9
+26,Tampines,EXEC,2400,4025,67.7
+27,Choa Chu Kang,EXEC,2075,3475,67.5
+28,Sembawang,EXEC,2100,3512,67.3
+29,Bukit Batok,5-RM,2138,3575,67.3
+30,Sengkang,5-RM,1975,3300,67.1
+31,Pasir Ris,5-RM,2125,3550,67.1
+32,Sengkang,4-RM,1925,3200,66.2
+33,Marine Parade,4-RM,2083,3462,66.2
+34,Bukit Batok,3-RM,1638,2720,66.1
+35,Yishun,3-RM,1612,2675,65.9
+36,Jurong East,5-RM,2288,3788,65.6
+37,Marine Parade,3-RM,1820,3008,65.2
+38,Jurong West,3-RM,1638,2700,64.9
+39,Bedok,4-RM,2032,3350,64.8
+40,Tampines,5-RM,2238,3688,64.8
+41,Toa Payoh,4-RM,2288,3762,64.5
+42,Hougang,4-RM,1970,3240,64.5
+43,Clementi,4-RM,2400,3938,64.1
+44,Ang Mo Kio,4-RM,2110,3450,63.5
+45,Hougang,5-RM,2108,3445,63.5
+46,Bedok,5-RM,2250,3675,63.3
+47,Clementi,5-RM,2595,4212,62.3
+48,Jurong East,3-RM,1738,2812,61.9
+49,Toa Payoh,3-RM,1810,2925,61.6
+50,Clementi,3-RM,1872,3025,61.5
+51,Bishan,3-RM,1858,3000,61.5
+52,Ang Mo Kio,3-RM,1738,2800,61.2
+53,Serangoon,5-RM,2282,3675,61.0
+54,Hougang,EXEC,2317,3725,60.8
+55,Hougang,3-RM,1688,2712,60.7
+56,Bishan,4-RM,2288,3662,60.1
+57,Bedok,3-RM,1750,2800,60.0
+58,Geylang,5-RM,2532,4050,59.9
+59,Tampines,3-RM,1775,2838,59.9
+60,Bishan,5-RM,2525,4020,59.2
+61,Ang Mo Kio,5-RM,2388,3795,59.0
+62,Kallang/Whampoa,3-RM,1888,3000,58.9
+63,Geylang,3-RM,1788,2838,58.7
+64,Toa Payoh,5-RM,2525,4008,58.7
+65,Geylang,4-RM,2300,3650,58.7
+66,Queenstown,3-RM,1925,3050,58.4
+67,Queenstown,4-RM,2625,4158,58.4
+68,Kallang/Whampoa,5-RM,2558,4050,58.4
+69,Queenstown,5-RM,2812,4400,56.4
+70,Bukit Merah,5-RM,2755,4300,56.1
+71,Kallang/Whampoa,4-RM,2425,3762,55.2
+72,Bukit Merah,4-RM,2538,3925,54.7
+73,Serangoon,4-RM,2232,3425,53.4
+74,Serangoon,3-RM,1812,2775,53.1
+75,Bukit Merah,3-RM,1962,3000,52.9
+76,Central Area,3-RM,2158,3250,50.6

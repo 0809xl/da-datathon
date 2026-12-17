@@ -1,0 +1,77 @@
+rank,town,flat_type,avg_median_2021,avg_median_last_4_quarters,growth_pct
+1,Pasir Ris,EXEC,2308,3850,66.8
+2,Jurong West,EXEC,2365,3933,66.3
+3,Jurong West,4-RM,2113,3500,65.7
+4,Woodlands,5-RM,2013,3325,65.2
+5,Tampines,EXEC,2450,4025,64.3
+6,Pasir Ris,4-RM,2038,3338,63.8
+7,Pasir Ris,5-RM,2175,3550,63.2
+8,Sembawang,4-RM,1913,3120,63.1
+9,Woodlands,4-RM,1900,3075,61.8
+10,Woodlands,EXEC,2250,3638,61.7
+11,Sembawang,EXEC,2175,3513,61.5
+12,Sembawang,5-RM,2025,3270,61.5
+13,Jurong West,5-RM,2295,3700,61.2
+14,Bukit Batok,4-RM,2050,3300,61.0
+15,Punggol,5-RM,2038,3275,60.7
+16,Bukit Panjang,3-RM,1620,2600,60.5
+17,Choa Chu Kang,5-RM,2025,3250,60.5
+18,Tampines,4-RM,2150,3450,60.5
+19,Toa Payoh,4-RM,2350,3763,60.1
+20,Punggol,4-RM,2025,3238,59.9
+21,Choa Chu Kang,4-RM,1925,3075,59.7
+22,Clementi,5-RM,2638,4213,59.7
+23,Jurong East,4-RM,2163,3450,59.5
+24,Yishun,5-RM,2150,3420,59.1
+25,Jurong East,5-RM,2383,3788,59.0
+26,Tampines,5-RM,2325,3688,58.6
+27,Sengkang,EXEC,2220,3520,58.6
+28,Hougang,4-RM,2045,3240,58.4
+29,Clementi,4-RM,2488,3938,58.3
+30,Marine Parade,3-RM,1900,3008,58.3
+31,Sengkang,5-RM,2088,3300,58.1
+32,Bukit Batok,5-RM,2263,3575,58.0
+33,Choa Chu Kang,EXEC,2200,3475,58.0
+34,Bukit Batok,3-RM,1725,2720,57.7
+35,Woodlands,3-RM,1620,2550,57.4
+36,Hougang,3-RM,1725,2713,57.2
+37,Central Area,4-RM,2808,4413,57.2
+38,Yishun,4-RM,1975,3100,57.0
+39,Hougang,EXEC,2378,3725,56.7
+40,Yishun,3-RM,1713,2675,56.2
+41,Sengkang,4-RM,2050,3200,56.1
+42,Bukit Panjang,4-RM,1925,3000,55.8
+43,Bukit Panjang,5-RM,2100,3270,55.7
+44,Tampines,3-RM,1825,2838,55.5
+45,Geylang,4-RM,2350,3650,55.3
+46,Geylang,3-RM,1828,2838,55.3
+47,Hougang,5-RM,2220,3445,55.2
+48,Jurong East,3-RM,1813,2813,55.2
+49,Ang Mo Kio,4-RM,2225,3450,55.1
+50,Bedok,4-RM,2163,3350,54.9
+51,Toa Payoh,5-RM,2588,4008,54.9
+52,Bishan,5-RM,2600,4020,54.6
+53,Jurong West,3-RM,1750,2700,54.3
+54,Bishan,3-RM,1945,3000,54.2
+55,Bishan,4-RM,2375,3663,54.2
+56,Ang Mo Kio,5-RM,2463,3795,54.1
+57,Bedok,5-RM,2395,3675,53.4
+58,Bedok,3-RM,1825,2800,53.4
+59,Clementi,3-RM,1975,3025,53.2
+60,Toa Payoh,3-RM,1913,2925,52.9
+61,Queenstown,4-RM,2720,4158,52.8
+62,Marine Parade,4-RM,2270,3463,52.5
+63,Queenstown,3-RM,2000,3050,52.5
+64,Ang Mo Kio,3-RM,1838,2800,52.4
+65,Geylang,5-RM,2660,4050,52.3
+66,Serangoon,4-RM,2263,3425,51.4
+67,Serangoon,5-RM,2433,3675,51.1
+68,Queenstown,5-RM,2925,4400,50.4
+69,Kallang/Whampoa,4-RM,2508,3763,50.0
+70,Bukit Merah,3-RM,2000,3000,50.0
+71,Kallang/Whampoa,3-RM,2000,3000,50.0
+72,Kallang/Whampoa,5-RM,2713,4050,49.3
+73,Bukit Merah,4-RM,2630,3925,49.2
+74,Serangoon,3-RM,1870,2775,48.4
+75,Bukit Merah,5-RM,2900,4300,48.3
+76,Central Area,3-RM,2233,3250,45.6

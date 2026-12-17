@@ -1,0 +1,33 @@
+DATA SOURCES (all public, via data.gov.sg and OneMap)
+
+Renting Out of Flats 2026 (HDB)                 d_c9f57187485a850908655db0e8cfe651   33,693 rentals, Jan-Nov 2026
+Median Rent by Town and Flat Type (HDB)         d_23000a00c52996c55106084ed0339566   quarterly, 2005-Q2 to 2026-Q3
+Resale Flat Prices (HDB)                        d_8b84c4ee58e3cfc0ece0d773c8ca6abc   used for flat age (lease start)
+Median Gross Monthly Income by Age and Sex (MOM) d_bdf68cd8cc16da40c273f865d939fecb  2025, used for the presets
+URA Master Plan planning area boundaries        d_4765db0e87b9c86336792efe8a1f7a66   map shapes
+LTA MRT station exits                           d_b39d3a0871985372d7e1637193335da5   MRT/LRT stations per town
+LTA bus stops                                   d_3f172c6feb3f4f92a2f47d93eed2908a   bus stops per km2
+OneMap routing (SLA)                            public transport and driving routes, 182 town-workplace pairs,
+                                                planned for 08:00 on a weekday (17 Dec 2026), real adult card fares
+
+HOW THE NUMBERS WERE WORKED OUT
+Growth      = average median rent of the last 4 quarters (2025-Q4 to 2026-Q3) vs the 2021 average, per town and flat type.
+              A pair is shown only if it has a median in at least 3 quarters of each period.
+Drivers     = Pearson correlation between growth and each factor, "within flat type" (each flat type's own average
+              removed first), across 76 town and flat-type pairs.
+Rent (2026) = median of 2026 rentals for the town and flat type, only where there are at least 20 rentals.
+Room rent   = 4-room median / 3 (a 4-room flat usually has three bedrooms). You can change this on the site.
+Trips       = office days x 52/12 weeks x 2.  Fares and minutes come from OneMap (median over sampled rented blocks in each town).
+Time cost   = minutes x value of time; value of time = income / 173 working hours x the % you choose (default 50%).
+Car         = OneMap drive time + 5 min to park; S$0.30 per km; half the workplace parking rate per trip;
+              S$1,500 a month to own a car. All adjustable on the site.
+Best value  = lowest rent + fares + time, among towns whose rent fits the budget and whose commute is within your limit.
+
+DATA CLEANING
+Town and flat-type names are trimmed: the quarterly median-rent file spells Queenstown "QUEENSTOWN " (with a trailing
+space) from 2016-Q4 on. Four quarters (2008-Q2, 2009-Q3, 2009-Q4, 2020-Q1) appear twice in that file; the last copy
+is used. The code that does all of this is in python/ (step1 to step4).
+
+LIMITS
+Rents are medians, not a quote for a particular flat. Routes are one weekday morning; real trips vary.
+Tengah has too few 2026 rentals for a fair median and is left out of the best-value tool.

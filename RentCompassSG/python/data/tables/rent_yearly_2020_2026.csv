@@ -1,0 +1,623 @@
+year,town,flat_type,avg_median_rent,quarters_reported
+2020,Ang Mo Kio,3-RM,1738,4
+2020,Ang Mo Kio,4-RM,2110,4
+2020,Ang Mo Kio,5-RM,2388,4
+2020,Bedok,3-RM,1750,4
+2020,Bedok,4-RM,2032,4
+2020,Bedok,5-RM,2250,4
+2020,Bedok,EXEC,2440,2
+2020,Bishan,3-RM,1858,4
+2020,Bishan,4-RM,2288,4
+2020,Bishan,5-RM,2525,4
+2020,Bukit Batok,3-RM,1638,4
+2020,Bukit Batok,4-RM,1962,4
+2020,Bukit Batok,5-RM,2138,4
+2020,Bukit Batok,EXEC,2250,2
+2020,Bukit Merah,2-RM,1530,1
+2020,Bukit Merah,3-RM,1962,4
+2020,Bukit Merah,4-RM,2538,4
+2020,Bukit Merah,5-RM,2755,4
+2020,Bukit Panjang,3-RM,1532,4
+2020,Bukit Panjang,4-RM,1762,4
+2020,Bukit Panjang,5-RM,1925,4
+2020,Bukit Panjang,EXEC,2050,4
+2020,Central Area,3-RM,2158,4
+2020,Central Area,4-RM,2600,4
+2020,Choa Chu Kang,4-RM,1825,4
+2020,Choa Chu Kang,5-RM,1895,4
+2020,Choa Chu Kang,EXEC,2075,4
+2020,Clementi,3-RM,1872,4
+2020,Clementi,4-RM,2400,4
+2020,Clementi,5-RM,2595,4
+2020,Geylang,3-RM,1788,4
+2020,Geylang,4-RM,2300,4
+2020,Geylang,5-RM,2532,4
+2020,Hougang,3-RM,1688,4
+2020,Hougang,4-RM,1970,4
+2020,Hougang,5-RM,2108,4
+2020,Hougang,EXEC,2317,3
+2020,Jurong East,3-RM,1738,4
+2020,Jurong East,4-RM,2050,4
+2020,Jurong East,5-RM,2288,4
+2020,Jurong East,EXEC,2500,1
+2020,Jurong West,3-RM,1638,4
+2020,Jurong West,4-RM,2000,4
+2020,Jurong West,5-RM,2175,4
+2020,Jurong West,EXEC,2325,4
+2020,Kallang/Whampoa,3-RM,1888,4
+2020,Kallang/Whampoa,4-RM,2425,4
+2020,Kallang/Whampoa,5-RM,2558,4
+2020,Marine Parade,3-RM,1820,4
+2020,Marine Parade,4-RM,2083,3
+2020,Pasir Ris,4-RM,1975,4
+2020,Pasir Ris,5-RM,2125,4
+2020,Pasir Ris,EXEC,2262,4
+2020,Punggol,3-RM,1700,1
+2020,Punggol,4-RM,1925,4
+2020,Punggol,5-RM,1950,4
+2020,Queenstown,2-RM,1475,2
+2020,Queenstown,3-RM,1925,4
+2020,Queenstown,4-RM,2625,4
+2020,Queenstown,5-RM,2812,4
+2020,Sembawang,4-RM,1825,4
+2020,Sembawang,5-RM,1938,4
+2020,Sembawang,EXEC,2100,4
+2020,Sengkang,3-RM,1700,1
+2020,Sengkang,4-RM,1925,4
+2020,Sengkang,5-RM,1975,4
+2020,Sengkang,EXEC,2075,4
+2020,Serangoon,3-RM,1812,4
+2020,Serangoon,4-RM,2232,4
+2020,Serangoon,5-RM,2282,4
+2020,Tampines,3-RM,1775,4
+2020,Tampines,4-RM,2050,4
+2020,Tampines,5-RM,2238,4
+2020,Tampines,EXEC,2400,3
+2020,Toa Payoh,3-RM,1810,4
+2020,Toa Payoh,4-RM,2288,4
+2020,Toa Payoh,5-RM,2525,4
+2020,Woodlands,3-RM,1482,4
+2020,Woodlands,4-RM,1790,4
+2020,Woodlands,5-RM,1862,4
+2020,Woodlands,EXEC,2090,4
+2020,Yishun,3-RM,1612,4
+2020,Yishun,4-RM,1838,4
+2020,Yishun,5-RM,2008,4
+2020,Yishun,EXEC,2100,1
+2021,Ang Mo Kio,3-RM,1838,4
+2021,Ang Mo Kio,4-RM,2225,4
+2021,Ang Mo Kio,5-RM,2462,4
+2021,Bedok,3-RM,1825,4
+2021,Bedok,4-RM,2162,4
+2021,Bedok,5-RM,2395,4
+2021,Bedok,EXEC,2533,3
+2021,Bishan,3-RM,1945,4
+2021,Bishan,4-RM,2375,4
+2021,Bishan,5-RM,2600,4
+2021,Bukit Batok,3-RM,1725,4
+2021,Bukit Batok,4-RM,2050,4
+2021,Bukit Batok,5-RM,2262,4
+2021,Bukit Batok,EXEC,2433,3
+2021,Bukit Merah,2-RM,1640,2
+2021,Bukit Merah,3-RM,2000,4
+2021,Bukit Merah,4-RM,2630,4
+2021,Bukit Merah,5-RM,2900,4
+2021,Bukit Panjang,3-RM,1620,4
+2021,Bukit Panjang,4-RM,1925,4
+2021,Bukit Panjang,5-RM,2100,4
+2021,Bukit Panjang,EXEC,2175,4
+2021,Central Area,3-RM,2232,4
+2021,Central Area,4-RM,2808,4
+2021,Choa Chu Kang,3-RM,1700,1
+2021,Choa Chu Kang,4-RM,1925,4
+2021,Choa Chu Kang,5-RM,2025,4
+2021,Choa Chu Kang,EXEC,2200,4
+2021,Clementi,3-RM,1975,4
+2021,Clementi,4-RM,2488,4
+2021,Clementi,5-RM,2638,4
+2021,Geylang,2-RM,1300,1
+2021,Geylang,3-RM,1828,4
+2021,Geylang,4-RM,2350,4
+2021,Geylang,5-RM,2660,4
+2021,Hougang,3-RM,1725,4
+2021,Hougang,4-RM,2045,4
+2021,Hougang,5-RM,2220,4
+2021,Hougang,EXEC,2378,4
+2021,Jurong East,3-RM,1812,4
+2021,Jurong East,4-RM,2162,4
+2021,Jurong East,5-RM,2382,4
+2021,Jurong East,EXEC,2500,2
+2021,Jurong West,3-RM,1750,4
+2021,Jurong West,4-RM,2112,4
+2021,Jurong West,5-RM,2295,4
+2021,Jurong West,EXEC,2365,4
+2021,Kallang/Whampoa,3-RM,2000,4
+2021,Kallang/Whampoa,4-RM,2508,4
+2021,Kallang/Whampoa,5-RM,2712,4
+2021,Marine Parade,3-RM,1900,4
+2021,Marine Parade,4-RM,2270,4
+2021,Pasir Ris,4-RM,2038,4
+2021,Pasir Ris,5-RM,2175,4
+2021,Pasir Ris,EXEC,2308,4
+2021,Punggol,3-RM,1875,2
+2021,Punggol,4-RM,2025,4
+2021,Punggol,5-RM,2038,4
+2021,Queenstown,3-RM,2000,4
+2021,Queenstown,4-RM,2720,4
+2021,Queenstown,5-RM,2925,4
+2021,Sembawang,4-RM,1912,4
+2021,Sembawang,5-RM,2025,4
+2021,Sembawang,EXEC,2175,4
+2021,Sengkang,3-RM,1840,2
+2021,Sengkang,4-RM,2050,4
+2021,Sengkang,5-RM,2088,4
+2021,Sengkang,EXEC,2220,4
+2021,Serangoon,3-RM,1870,4
+2021,Serangoon,4-RM,2262,4
+2021,Serangoon,5-RM,2432,4
+2021,Serangoon,EXEC,2590,2
+2021,Tampines,3-RM,1825,4
+2021,Tampines,4-RM,2150,4
+2021,Tampines,5-RM,2325,4
+2021,Tampines,EXEC,2450,3
+2021,Toa Payoh,3-RM,1912,4
+2021,Toa Payoh,4-RM,2350,4
+2021,Toa Payoh,5-RM,2588,4
+2021,Woodlands,3-RM,1620,4
+2021,Woodlands,4-RM,1900,4
+2021,Woodlands,5-RM,2012,4
+2021,Woodlands,EXEC,2250,4
+2021,Yishun,3-RM,1712,4
+2021,Yishun,4-RM,1975,4
+2021,Yishun,5-RM,2150,4
+2021,Yishun,EXEC,2300,2
+2022,Ang Mo Kio,3-RM,2122,4
+2022,Ang Mo Kio,4-RM,2562,4
+2022,Ang Mo Kio,5-RM,2850,4
+2022,Bedok,3-RM,2100,4
+2022,Bedok,4-RM,2475,4
+2022,Bedok,5-RM,2770,4
+2022,Bedok,EXEC,2550,1
+2022,Bishan,3-RM,2332,4
+2022,Bishan,4-RM,2758,4
+2022,Bishan,5-RM,3088,4
+2022,Bukit Batok,3-RM,2000,4
+2022,Bukit Batok,4-RM,2412,4
+2022,Bukit Batok,5-RM,2762,4
+2022,Bukit Merah,2-RM,1977,3
+2022,Bukit Merah,3-RM,2325,4
+2022,Bukit Merah,4-RM,3050,4
+2022,Bukit Merah,5-RM,2638,4
+2022,Bukit Panjang,3-RM,1850,4
+2022,Bukit Panjang,4-RM,2450,4
+2022,Bukit Panjang,5-RM,2625,4
+2022,Bukit Panjang,EXEC,3250,1
+2022,Central Area,3-RM,2512,4
+2022,Central Area,4-RM,3350,4
+2022,Choa Chu Kang,3-RM,2210,3
+2022,Choa Chu Kang,4-RM,2412,4
+2022,Choa Chu Kang,5-RM,2538,4
+2022,Choa Chu Kang,EXEC,2738,4
+2022,Clementi,3-RM,2288,4
+2022,Clementi,4-RM,2900,4
+2022,Clementi,5-RM,3142,4
+2022,Geylang,2-RM,1480,1
+2022,Geylang,3-RM,2125,4
+2022,Geylang,4-RM,2625,4
+2022,Geylang,5-RM,2833,3
+2022,Hougang,3-RM,2075,4
+2022,Hougang,4-RM,2438,4
+2022,Hougang,5-RM,2525,4
+2022,Hougang,EXEC,2708,4
+2022,Jurong East,3-RM,2150,4
+2022,Jurong East,4-RM,2588,4
+2022,Jurong East,5-RM,2812,4
+2022,Jurong West,3-RM,2020,4
+2022,Jurong West,4-RM,2525,4
+2022,Jurong West,5-RM,2698,4
+2022,Jurong West,EXEC,2752,4
+2022,Kallang/Whampoa,3-RM,2245,4
+2022,Kallang/Whampoa,4-RM,2825,4
+2022,Kallang/Whampoa,5-RM,3138,4
+2022,Marine Parade,3-RM,2232,4
+2022,Marine Parade,4-RM,2682,4
+2022,Pasir Ris,4-RM,2425,4
+2022,Pasir Ris,5-RM,2600,4
+2022,Pasir Ris,EXEC,2870,4
+2022,Punggol,2-RM,2350,1
+2022,Punggol,3-RM,2532,4
+2022,Punggol,4-RM,2650,4
+2022,Punggol,5-RM,2625,4
+2022,Queenstown,3-RM,2432,4
+2022,Queenstown,4-RM,3212,4
+2022,Queenstown,5-RM,3502,4
+2022,Sembawang,4-RM,2438,4
+2022,Sembawang,5-RM,2480,4
+2022,Sembawang,EXEC,2700,4
+2022,Sengkang,3-RM,2550,1
+2022,Sengkang,4-RM,2550,4
+2022,Sengkang,5-RM,2638,4
+2022,Sengkang,EXEC,2675,4
+2022,Serangoon,3-RM,2225,4
+2022,Serangoon,4-RM,2688,4
+2022,Serangoon,5-RM,2722,4
+2022,Serangoon,EXEC,2780,1
+2022,Tampines,3-RM,2238,4
+2022,Tampines,4-RM,2488,4
+2022,Tampines,5-RM,2775,4
+2022,Tampines,EXEC,2845,4
+2022,Toa Payoh,3-RM,2150,4
+2022,Toa Payoh,4-RM,2825,4
+2022,Toa Payoh,5-RM,3012,4
+2022,Woodlands,3-RM,1962,4
+2022,Woodlands,4-RM,2388,4
+2022,Woodlands,5-RM,2625,4
+2022,Woodlands,EXEC,2675,4
+2022,Yishun,3-RM,2088,4
+2022,Yishun,4-RM,2412,4
+2022,Yishun,5-RM,2595,4
+2022,Yishun,EXEC,2400,2
+2023,Ang Mo Kio,3-RM,2700,4
+2023,Ang Mo Kio,4-RM,3295,4
+2023,Ang Mo Kio,5-RM,3650,4
+2023,Bedok,3-RM,2600,4
+2023,Bedok,4-RM,3070,4
+2023,Bedok,5-RM,3450,4
+2023,Bedok,EXEC,3767,3
+2023,Bishan,3-RM,2862,4
+2023,Bishan,4-RM,3458,4
+2023,Bishan,5-RM,3700,4
+2023,Bukit Batok,2-RM,2550,2
+2023,Bukit Batok,3-RM,2500,4
+2023,Bukit Batok,4-RM,3088,4
+2023,Bukit Batok,5-RM,3538,4
+2023,Bukit Batok,EXEC,3475,2
+2023,Bukit Merah,2-RM,2367,3
+2023,Bukit Merah,3-RM,2882,4
+2023,Bukit Merah,4-RM,3758,4
+2023,Bukit Merah,5-RM,4150,4
+2023,Bukit Panjang,3-RM,2525,4
+2023,Bukit Panjang,4-RM,2950,4
+2023,Bukit Panjang,5-RM,3300,4
+2023,Bukit Panjang,EXEC,3512,4
+2023,Central Area,3-RM,3065,4
+2023,Central Area,4-RM,4008,4
+2023,Choa Chu Kang,3-RM,2383,3
+2023,Choa Chu Kang,4-RM,3000,4
+2023,Choa Chu Kang,5-RM,3162,4
+2023,Choa Chu Kang,EXEC,3362,4
+2023,Clementi,3-RM,2862,4
+2023,Clementi,4-RM,3688,4
+2023,Clementi,5-RM,3875,4
+2023,Geylang,3-RM,2575,4
+2023,Geylang,4-RM,3258,4
+2023,Geylang,5-RM,3658,4
+2023,Hougang,3-RM,2545,4
+2023,Hougang,4-RM,3088,4
+2023,Hougang,5-RM,3275,4
+2023,Hougang,EXEC,3408,4
+2023,Jurong East,3-RM,2565,4
+2023,Jurong East,4-RM,3200,4
+2023,Jurong East,5-RM,3595,4
+2023,Jurong East,EXEC,3400,1
+2023,Jurong West,3-RM,2575,4
+2023,Jurong West,4-RM,3170,4
+2023,Jurong West,5-RM,3372,4
+2023,Jurong West,EXEC,3425,4
+2023,Kallang/Whampoa,3-RM,2700,4
+2023,Kallang/Whampoa,4-RM,3425,4
+2023,Kallang/Whampoa,5-RM,3732,4
+2023,Marine Parade,3-RM,2900,4
+2023,Marine Parade,4-RM,3278,4
+2023,Pasir Ris,4-RM,3175,4
+2023,Pasir Ris,5-RM,3288,4
+2023,Pasir Ris,EXEC,3720,4
+2023,Punggol,2-RM,2425,2
+2023,Punggol,3-RM,2950,4
+2023,Punggol,4-RM,3270,4
+2023,Punggol,5-RM,3375,4
+2023,Queenstown,3-RM,2950,4
+2023,Queenstown,4-RM,4012,4
+2023,Queenstown,5-RM,4288,4
+2023,Sembawang,2-RM,2325,2
+2023,Sembawang,4-RM,3075,4
+2023,Sembawang,5-RM,3100,4
+2023,Sembawang,EXEC,3420,4
+2023,Sengkang,3-RM,2908,4
+2023,Sengkang,4-RM,3175,4
+2023,Sengkang,5-RM,3325,4
+2023,Sengkang,EXEC,3500,4
+2023,Serangoon,3-RM,2662,4
+2023,Serangoon,4-RM,3312,4
+2023,Serangoon,5-RM,3450,4
+2023,Serangoon,EXEC,3800,1
+2023,Tampines,3-RM,2732,4
+2023,Tampines,4-RM,3212,4
+2023,Tampines,5-RM,3570,4
+2023,Tampines,EXEC,3725,4
+2023,Toa Payoh,3-RM,2675,4
+2023,Toa Payoh,4-RM,3462,4
+2023,Toa Payoh,5-RM,3812,4
+2023,Woodlands,2-RM,2300,1
+2023,Woodlands,3-RM,2445,4
+2023,Woodlands,4-RM,3000,4
+2023,Woodlands,5-RM,3208,4
+2023,Woodlands,EXEC,3438,4
+2023,Yishun,3-RM,2575,4
+2023,Yishun,4-RM,3025,4
+2023,Yishun,5-RM,3375,4
+2023,Yishun,EXEC,3283,3
+2024,Ang Mo Kio,3-RM,2762,4
+2024,Ang Mo Kio,4-RM,3362,4
+2024,Ang Mo Kio,5-RM,3588,4
+2024,Bedok,3-RM,2750,4
+2024,Bedok,4-RM,3225,4
+2024,Bedok,5-RM,3632,4
+2024,Bedok,EXEC,4000,1
+2024,Bishan,3-RM,2925,4
+2024,Bishan,4-RM,3512,4
+2024,Bishan,5-RM,3950,4
+2024,Bukit Batok,2-RM,2487,3
+2024,Bukit Batok,3-RM,2625,4
+2024,Bukit Batok,4-RM,3225,4
+2024,Bukit Batok,5-RM,3550,4
+2024,Bukit Batok,EXEC,3800,1
+2024,Bukit Merah,2-RM,2500,1
+2024,Bukit Merah,3-RM,2932,4
+2024,Bukit Merah,4-RM,3850,4
+2024,Bukit Merah,5-RM,4150,4
+2024,Bukit Panjang,3-RM,2475,4
+2024,Bukit Panjang,4-RM,3025,4
+2024,Bukit Panjang,5-RM,3250,4
+2024,Bukit Panjang,EXEC,3530,1
+2024,Central Area,3-RM,3175,4
+2024,Central Area,4-RM,4312,4
+2024,Choa Chu Kang,3-RM,2583,3
+2024,Choa Chu Kang,4-RM,3025,4
+2024,Choa Chu Kang,5-RM,3262,4
+2024,Choa Chu Kang,EXEC,3462,4
+2024,Clementi,3-RM,2975,4
+2024,Clementi,4-RM,3775,4
+2024,Clementi,5-RM,4088,4
+2024,Geylang,3-RM,2750,4
+2024,Geylang,4-RM,3412,4
+2024,Geylang,5-RM,3770,4
+2024,Hougang,3-RM,2650,4
+2024,Hougang,4-RM,3200,4
+2024,Hougang,5-RM,3388,4
+2024,Hougang,EXEC,3622,4
+2024,Jurong East,3-RM,2725,4
+2024,Jurong East,4-RM,3388,4
+2024,Jurong East,5-RM,3695,4
+2024,Jurong East,EXEC,3940,2
+2024,Jurong West,3-RM,2612,4
+2024,Jurong West,4-RM,3325,4
+2024,Jurong West,5-RM,3588,4
+2024,Jurong West,EXEC,3775,4
+2024,Kallang/Whampoa,3-RM,2865,4
+2024,Kallang/Whampoa,4-RM,3700,4
+2024,Kallang/Whampoa,5-RM,3988,4
+2024,Marine Parade,3-RM,2870,4
+2024,Marine Parade,4-RM,3345,4
+2024,Pasir Ris,4-RM,3225,4
+2024,Pasir Ris,5-RM,3500,4
+2024,Pasir Ris,EXEC,3682,4
+2024,Punggol,2-RM,2350,2
+2024,Punggol,3-RM,2820,4
+2024,Punggol,4-RM,3225,4
+2024,Punggol,5-RM,3275,4
+2024,Queenstown,3-RM,3000,4
+2024,Queenstown,4-RM,3975,4
+2024,Queenstown,5-RM,4325,4
+2024,Sembawang,2-RM,2323,3
+2024,Sembawang,4-RM,3088,4
+2024,Sembawang,5-RM,3250,4
+2024,Sembawang,EXEC,3450,4
+2024,Sengkang,2-RM,2317,3
+2024,Sengkang,3-RM,2850,4
+2024,Sengkang,4-RM,3188,4
+2024,Sengkang,5-RM,3325,4
+2024,Sengkang,EXEC,3475,4
+2024,Serangoon,3-RM,2725,4
+2024,Serangoon,4-RM,3350,4
+2024,Serangoon,5-RM,3520,4
+2024,Tampines,3-RM,2775,4
+2024,Tampines,4-RM,3325,4
+2024,Tampines,5-RM,3570,4
+2024,Tampines,EXEC,3962,4
+2024,Toa Payoh,3-RM,2788,4
+2024,Toa Payoh,4-RM,3575,4
+2024,Toa Payoh,5-RM,3900,4
+2024,Woodlands,2-RM,2200,1
+2024,Woodlands,3-RM,2500,4
+2024,Woodlands,4-RM,3000,4
+2024,Woodlands,5-RM,3250,4
+2024,Woodlands,EXEC,3488,4
+2024,Yishun,3-RM,2620,4
+2024,Yishun,4-RM,3050,4
+2024,Yishun,5-RM,3300,4
+2024,Yishun,EXEC,3500,2
+2025,Ang Mo Kio,3-RM,2800,4
+2025,Ang Mo Kio,4-RM,3405,4
+2025,Ang Mo Kio,5-RM,3788,4
+2025,Bedok,3-RM,2762,4
+2025,Bedok,4-RM,3275,4
+2025,Bedok,5-RM,3625,4
+2025,Bedok,EXEC,3950,2
+2025,Bishan,3-RM,2962,4
+2025,Bishan,4-RM,3625,4
+2025,Bishan,5-RM,3995,4
+2025,Bukit Batok,2-RM,2450,4
+2025,Bukit Batok,3-RM,2650,4
+2025,Bukit Batok,4-RM,3250,4
+2025,Bukit Batok,5-RM,3525,4
+2025,Bukit Batok,EXEC,3840,2
+2025,Bukit Merah,2-RM,2427,3
+2025,Bukit Merah,3-RM,3000,4
+2025,Bukit Merah,4-RM,3900,4
+2025,Bukit Merah,5-RM,4212,4
+2025,Bukit Panjang,3-RM,2600,4
+2025,Bukit Panjang,4-RM,3000,4
+2025,Bukit Panjang,5-RM,3245,4
+2025,Bukit Panjang,EXEC,3500,4
+2025,Central Area,3-RM,3225,4
+2025,Central Area,4-RM,4222,4
+2025,Central Area,5-RM,5150,1
+2025,Choa Chu Kang,3-RM,2525,2
+2025,Choa Chu Kang,4-RM,3062,4
+2025,Choa Chu Kang,5-RM,3250,4
+2025,Choa Chu Kang,EXEC,3538,4
+2025,Clementi,3-RM,3000,4
+2025,Clementi,4-RM,3900,4
+2025,Clementi,5-RM,4112,4
+2025,Geylang,3-RM,2800,4
+2025,Geylang,4-RM,3525,4
+2025,Geylang,5-RM,3988,4
+2025,Hougang,2-RM,2300,1
+2025,Hougang,3-RM,2662,4
+2025,Hougang,4-RM,3212,4
+2025,Hougang,5-RM,3475,4
+2025,Hougang,EXEC,3720,4
+2025,Jurong East,3-RM,2775,4
+2025,Jurong East,4-RM,3450,4
+2025,Jurong East,5-RM,3725,4
+2025,Jurong East,EXEC,4125,2
+2025,Jurong West,3-RM,2700,4
+2025,Jurong West,4-RM,3430,4
+2025,Jurong West,5-RM,3650,4
+2025,Jurong West,EXEC,3825,4
+2025,Kallang/Whampoa,3-RM,2995,4
+2025,Kallang/Whampoa,4-RM,3650,4
+2025,Kallang/Whampoa,5-RM,4050,4
+2025,Marine Parade,3-RM,3000,4
+2025,Marine Parade,4-RM,3475,4
+2025,Pasir Ris,4-RM,3300,4
+2025,Pasir Ris,5-RM,3475,4
+2025,Pasir Ris,EXEC,3825,4
+2025,Punggol,2-RM,2360,3
+2025,Punggol,3-RM,2822,4
+2025,Punggol,4-RM,3200,4
+2025,Punggol,5-RM,3262,4
+2025,Queenstown,3-RM,3000,4
+2025,Queenstown,4-RM,4062,4
+2025,Queenstown,5-RM,4300,4
+2025,Sembawang,2-RM,2315,4
+2025,Sembawang,4-RM,3088,4
+2025,Sembawang,5-RM,3250,4
+2025,Sembawang,EXEC,3445,4
+2025,Sengkang,2-RM,2293,3
+2025,Sengkang,3-RM,2800,4
+2025,Sengkang,4-RM,3162,4
+2025,Sengkang,5-RM,3300,4
+2025,Sengkang,EXEC,3495,4
+2025,Serangoon,3-RM,2800,4
+2025,Serangoon,4-RM,3438,4
+2025,Serangoon,5-RM,3612,4
+2025,Serangoon,EXEC,3800,1
+2025,Tampines,3-RM,2850,4
+2025,Tampines,4-RM,3400,4
+2025,Tampines,5-RM,3650,4
+2025,Tampines,EXEC,3982,4
+2025,Toa Payoh,3-RM,2888,4
+2025,Toa Payoh,4-RM,3608,4
+2025,Toa Payoh,5-RM,4020,4
+2025,Woodlands,2-RM,2230,1
+2025,Woodlands,3-RM,2525,4
+2025,Woodlands,4-RM,3000,4
+2025,Woodlands,5-RM,3300,4
+2025,Woodlands,EXEC,3575,4
+2025,Yishun,2-RM,2300,1
+2025,Yishun,3-RM,2615,4
+2025,Yishun,4-RM,3112,4
+2025,Yishun,5-RM,3400,4
+2025,Yishun,EXEC,3675,2
+2026,Ang Mo Kio,3-RM,2800,3
+2026,Ang Mo Kio,4-RM,3467,3
+2026,Ang Mo Kio,5-RM,3827,3
+2026,Bedok,3-RM,2800,3
+2026,Bedok,4-RM,3367,3
+2026,Bedok,5-RM,3667,3
+2026,Bedok,EXEC,4200,1
+2026,Bishan,3-RM,3000,3
+2026,Bishan,4-RM,3650,3
+2026,Bishan,5-RM,4033,3
+2026,Bukit Batok,2-RM,2483,3
+2026,Bukit Batok,3-RM,2727,3
+2026,Bukit Batok,4-RM,3300,3
+2026,Bukit Batok,5-RM,3600,3
+2026,Bukit Merah,2-RM,2650,1
+2026,Bukit Merah,3-RM,3000,3
+2026,Bukit Merah,4-RM,3967,3
+2026,Bukit Merah,5-RM,4333,3
+2026,Bukit Panjang,3-RM,2633,3
+2026,Bukit Panjang,4-RM,3000,3
+2026,Bukit Panjang,5-RM,3283,3
+2026,Bukit Panjang,EXEC,3600,1
+2026,Central Area,3-RM,3267,3
+2026,Central Area,4-RM,4533,3
+2026,Central Area,5-RM,5100,1
+2026,Choa Chu Kang,3-RM,2600,2
+2026,Choa Chu Kang,4-RM,3067,3
+2026,Choa Chu Kang,5-RM,3267,3
+2026,Choa Chu Kang,EXEC,3433,3
+2026,Clementi,3-RM,3033,3
+2026,Clementi,4-RM,3967,3
+2026,Clementi,5-RM,4217,3
+2026,Geylang,3-RM,2850,3
+2026,Geylang,4-RM,3700,3
+2026,Geylang,5-RM,4025,2
+2026,Hougang,3-RM,2733,3
+2026,Hougang,4-RM,3237,3
+2026,Hougang,5-RM,3427,3
+2026,Hougang,EXEC,3700,3
+2026,Jurong East,3-RM,2817,3
+2026,Jurong East,4-RM,3433,3
+2026,Jurong East,5-RM,3817,3
+2026,Jurong East,EXEC,4150,1
+2026,Jurong West,3-RM,2700,3
+2026,Jurong West,4-RM,3500,3
+2026,Jurong West,5-RM,3733,3
+2026,Jurong West,EXEC,3993,3
+2026,Kallang/Whampoa,3-RM,3000,3
+2026,Kallang/Whampoa,4-RM,3817,3
+2026,Kallang/Whampoa,5-RM,4067,3
+2026,Marine Parade,3-RM,3010,3
+2026,Marine Parade,4-RM,3450,3
+2026,Pasir Ris,4-RM,3350,3
+2026,Pasir Ris,5-RM,3567,3
+2026,Pasir Ris,EXEC,3867,3
+2026,Punggol,2-RM,2350,3
+2026,Punggol,3-RM,2883,3
+2026,Punggol,4-RM,3250,3
+2026,Punggol,5-RM,3300,3
+2026,Queenstown,3-RM,3067,3
+2026,Queenstown,4-RM,4193,3
+2026,Queenstown,5-RM,4433,3
+2026,Sembawang,2-RM,2383,3
+2026,Sembawang,4-RM,3160,3
+2026,Sembawang,5-RM,3277,3
+2026,Sembawang,EXEC,3533,3
+2026,Sengkang,2-RM,2315,2
+2026,Sengkang,3-RM,2893,3
+2026,Sengkang,4-RM,3200,3
+2026,Sengkang,5-RM,3300,3
+2026,Sengkang,EXEC,3533,3
+2026,Serangoon,3-RM,2800,3
+2026,Serangoon,4-RM,3433,3
+2026,Serangoon,5-RM,3733,3
+2026,Tampines,3-RM,2850,3
+2026,Tampines,4-RM,3467,3
+2026,Tampines,5-RM,3683,3
+2026,Tampines,EXEC,4033,3
+2026,Toa Payoh,3-RM,2933,3
+2026,Toa Payoh,4-RM,3817,3
+2026,Toa Payoh,5-RM,4010,3
+2026,Woodlands,3-RM,2567,3
+2026,Woodlands,4-RM,3100,3
+2026,Woodlands,5-RM,3333,3
+2026,Woodlands,EXEC,3617,3
+2026,Yishun,2-RM,2333,3
+2026,Yishun,3-RM,2700,3
+2026,Yishun,4-RM,3100,3
+2026,Yishun,5-RM,3460,3
+2026,Yishun,EXEC,3600,1

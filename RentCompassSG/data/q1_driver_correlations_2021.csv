@@ -1,0 +1,8 @@
+driver,unit,r_within_flat_type
+Distance from the CBD,km in a straight line,0.757
+Commute to the CBD,"minutes by MRT and bus, 8 am",0.694
+Starting rent,S$ a month in the base year,-0.644
+Flat age,"years, from resale data",-0.26
+Mature estate,"1 = mature, 0 = non-mature",-0.471
+MRT and LRT stations,stations inside the town,-0.324
+Bus stops per km2,LTA bus stops / town area,0.099

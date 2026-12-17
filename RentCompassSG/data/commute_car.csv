@@ -1,0 +1,183 @@
+town,workplace,drive_min,drive_km
+Ang Mo Kio,Raffles Place,19.3,13.52
+Ang Mo Kio,Paya Lebar,15.8,10.39
+Ang Mo Kio,one-north,26.1,13.96
+Ang Mo Kio,Jurong East,29.3,18.9
+Ang Mo Kio,Woodlands,21.2,12.77
+Ang Mo Kio,Tampines,24.7,18.72
+Ang Mo Kio,Changi Business Park,28.4,19.42
+Bedok,Raffles Place,21.9,14.62
+Bedok,Paya Lebar,9.8,5.04
+Bedok,one-north,29.8,22.38
+Bedok,Jurong East,31.9,24.34
+Bedok,Woodlands,37.1,27.81
+Bedok,Tampines,12.1,6.61
+Bedok,Changi Business Park,15.0,6.7
+Bishan,Raffles Place,20.2,12.95
+Bishan,Paya Lebar,16.8,9.82
+Bishan,one-north,22.0,11.65
+Bishan,Jurong East,25.2,16.62
+Bishan,Woodlands,24.5,14.19
+Bishan,Tampines,25.7,18.15
+Bishan,Changi Business Park,29.4,18.84
+Bukit Batok,Raffles Place,27.6,18.7
+Bukit Batok,Paya Lebar,27.1,21.47
+Bukit Batok,one-north,18.6,10.69
+Bukit Batok,Jurong East,7.5,2.99
+Bukit Batok,Woodlands,28.0,15.68
+Bukit Batok,Tampines,36.0,29.8
+Bukit Batok,Changi Business Park,39.7,30.49
+Bukit Merah,Raffles Place,9.1,4.29
+Bukit Merah,Paya Lebar,19.5,10.12
+Bukit Merah,one-north,12.7,6.54
+Bukit Merah,Jurong East,18.9,12.75
+Bukit Merah,Woodlands,35.8,25.27
+Bukit Merah,Tampines,28.6,21.88
+Bukit Merah,Changi Business Park,31.6,22.89
+Bukit Panjang,Raffles Place,29.1,17.37
+Bukit Panjang,Paya Lebar,24.4,18.23
+Bukit Panjang,one-north,24.3,12.62
+Bukit Panjang,Jurong East,16.5,8.03
+Bukit Panjang,Woodlands,17.4,9.73
+Bukit Panjang,Tampines,33.2,26.55
+Bukit Panjang,Changi Business Park,37.0,27.25
+Bukit Timah,Raffles Place,17.3,8.73
+Bukit Timah,Paya Lebar,18.7,12.36
+Bukit Timah,one-north,11.7,5.64
+Bukit Timah,Jurong East,16.4,9.34
+Bukit Timah,Woodlands,25.8,17.54
+Bukit Timah,Tampines,27.6,20.69
+Bukit Timah,Changi Business Park,31.3,21.38
+Central Area,Raffles Place,5.3,2.48
+Central Area,Paya Lebar,12.6,6.38
+Central Area,one-north,15.8,10.38
+Central Area,Jurong East,21.8,15.78
+Central Area,Woodlands,31.1,24.87
+Central Area,Tampines,23.1,17.64
+Central Area,Changi Business Park,26.0,18.1
+Choa Chu Kang,Raffles Place,34.1,22.26
+Choa Chu Kang,Paya Lebar,29.9,22.34
+Choa Chu Kang,one-north,27.4,14.72
+Choa Chu Kang,Jurong East,16.6,8.03
+Choa Chu Kang,Woodlands,20.2,11.24
+Choa Chu Kang,Tampines,38.8,30.68
+Choa Chu Kang,Changi Business Park,42.5,31.37
+Clementi,Raffles Place,17.2,12.62
+Clementi,Paya Lebar,26.5,20.79
+Clementi,one-north,8.3,4.61
+Clementi,Jurong East,8.6,4.37
+Clementi,Woodlands,28.7,18.71
+Clementi,Tampines,35.4,29.12
+Clementi,Changi Business Park,38.0,30.25
+Geylang,Raffles Place,17.9,12.3
+Geylang,Paya Lebar,5.0,2.1
+Geylang,one-north,25.5,19.39
+Geylang,Jurong East,27.8,21.56
+Geylang,Woodlands,33.0,25.05
+Geylang,Tampines,14.3,9.51
+Geylang,Changi Business Park,18.0,10.21
+Hougang,Raffles Place,22.9,15.14
+Hougang,Paya Lebar,15.4,7.81
+Hougang,one-north,30.4,22.23
+Hougang,Jurong East,34.0,24.43
+Hougang,Woodlands,27.6,18.6
+Hougang,Tampines,19.6,12.31
+Hougang,Changi Business Park,24.9,15.16
+Jurong East,Raffles Place,25.2,17.71
+Jurong East,Paya Lebar,26.7,21.16
+Jurong East,one-north,16.3,9.69
+Jurong East,Jurong East,5.2,2.15
+Jurong East,Woodlands,28.3,18.96
+Jurong East,Tampines,35.6,29.49
+Jurong East,Changi Business Park,39.3,30.19
+Jurong West,Raffles Place,28.4,21.67
+Jurong West,Paya Lebar,32.9,25.13
+Jurong West,one-north,19.5,13.66
+Jurong West,Jurong East,11.6,5.76
+Jurong West,Woodlands,28.9,19.34
+Jurong West,Tampines,41.8,33.45
+Jurong West,Changi Business Park,45.5,34.15
+Kallang/Whampoa,Raffles Place,12.0,6.5
+Kallang/Whampoa,Paya Lebar,10.8,5.26
+Kallang/Whampoa,one-north,19.1,13.59
+Kallang/Whampoa,Jurong East,22.7,15.95
+Kallang/Whampoa,Woodlands,28.5,21.68
+Kallang/Whampoa,Tampines,20.5,14.96
+Kallang/Whampoa,Changi Business Park,24.2,15.66
+Marine Parade,Raffles Place,15.2,9.77
+Marine Parade,Paya Lebar,7.5,3.6
+Marine Parade,one-north,24.9,19.15
+Marine Parade,Jurong East,30.9,24.75
+Marine Parade,Woodlands,36.9,27.76
+Marine Parade,Tampines,15.4,10.2
+Marine Parade,Changi Business Park,15.9,10.12
+Pasir Ris,Raffles Place,31.4,23.52
+Pasir Ris,Paya Lebar,19.1,12.31
+Pasir Ris,one-north,39.0,29.64
+Pasir Ris,Jurong East,41.0,31.59
+Pasir Ris,Woodlands,34.4,25.93
+Pasir Ris,Tampines,6.2,2.65
+Pasir Ris,Changi Business Park,13.7,5.55
+Punggol,Raffles Place,28.1,18.64
+Punggol,Paya Lebar,19.5,11.88
+Punggol,one-north,36.9,28.59
+Punggol,Jurong East,39.0,30.55
+Punggol,Woodlands,26.6,18.93
+Punggol,Tampines,15.8,9.38
+Punggol,Changi Business Park,21.2,12.31
+Queenstown,Raffles Place,15.7,9.02
+Queenstown,Paya Lebar,23.6,14.6
+Queenstown,one-north,4.2,1.56
+Queenstown,Jurong East,13.7,7.99
+Queenstown,Woodlands,31.8,20.0
+Queenstown,Tampines,32.6,24.02
+Queenstown,Changi Business Park,35.5,24.66
+Sembawang,Raffles Place,35.6,26.09
+Sembawang,Paya Lebar,32.1,22.96
+Sembawang,one-north,39.0,24.32
+Sembawang,Jurong East,34.1,23.71
+Sembawang,Woodlands,10.3,4.35
+Sembawang,Tampines,34.1,25.13
+Sembawang,Changi Business Park,39.6,28.07
+Sengkang,Raffles Place,23.9,16.57
+Sengkang,Paya Lebar,18.4,10.12
+Sengkang,one-north,32.0,25.09
+Sengkang,Jurong East,35.0,27.16
+Sengkang,Woodlands,24.2,16.98
+Sengkang,Tampines,16.6,11.41
+Sengkang,Changi Business Park,22.0,14.34
+Serangoon,Raffles Place,17.6,11.45
+Serangoon,Paya Lebar,11.3,5.69
+Serangoon,one-north,25.0,18.52
+Serangoon,Jurong East,28.5,20.41
+Serangoon,Woodlands,25.7,18.3
+Serangoon,Tampines,21.2,13.94
+Serangoon,Changi Business Park,24.9,14.63
+Tampines,Raffles Place,25.9,18.73
+Tampines,Paya Lebar,13.5,8.48
+Tampines,one-north,33.4,25.81
+Tampines,Jurong East,35.5,27.77
+Tampines,Woodlands,34.6,26.36
+Tampines,Tampines,5.4,2.31
+Tampines,Changi Business Park,9.4,3.71
+Toa Payoh,Raffles Place,16.9,10.11
+Toa Payoh,Paya Lebar,11.3,7.27
+Toa Payoh,one-north,20.9,11.36
+Toa Payoh,Jurong East,23.4,16.62
+Toa Payoh,Woodlands,28.1,20.52
+Toa Payoh,Tampines,20.2,15.6
+Toa Payoh,Changi Business Park,24.0,16.29
+Woodlands,Raffles Place,35.4,26.36
+Woodlands,Paya Lebar,31.2,23.88
+Woodlands,one-north,35.0,21.73
+Woodlands,Jurong East,30.0,21.13
+Woodlands,Woodlands,6.5,2.29
+Woodlands,Tampines,34.2,26.06
+Woodlands,Changi Business Park,39.7,29.0
+Yishun,Raffles Place,31.9,21.91
+Yishun,Paya Lebar,28.4,18.77
+Yishun,one-north,38.7,20.64
+Yishun,Jurong East,38.2,24.35
+Yishun,Woodlands,17.0,7.6
+Yishun,Tampines,30.9,20.95
+Yishun,Changi Business Park,36.3,23.88
